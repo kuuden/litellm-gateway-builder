@@ -1,0 +1,29 @@
+gateway:
+  name: litellm-gateway
+  port: 4000
+  master_key_env: LITELLM_MASTER_KEY
+  routing_strategy: simple-shuffle
+  num_retries: 3
+  cooldown_time: 300
+
+providers:
+  provider_a:
+    protocol: anthropic
+    api_base: https://api.provider-a.example.com
+    api_key_env: PROVIDER_A_API_KEY
+  provider_b:
+    protocol: openai
+    api_base: https://api.provider-b.example.com/v1
+    api_key_env: PROVIDER_B_API_KEY
+
+models:
+  - name: glm-5.4
+    deployments:
+      - provider: provider_a
+        upstream_model: glm-5.4
+        order: 1
+        id: glm54-provider-a
+      - provider: provider_b
+        upstream_model: vendor/glm-5.4
+        order: 2
+        id: glm54-provider-b
